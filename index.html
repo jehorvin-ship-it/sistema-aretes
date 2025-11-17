@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Aretes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <nav class="app-nav">
+            <button id="nav-registrar" class="nav-tab active">Registrar</button>
+            <button id="nav-buscar" class="nav-tab">Buscar</button>
+            <button id="nav-stats" class="nav-tab">Estadísticas</button>
+        </nav>
+
+        <main id="app-content">
+
+            <div id="panel-registrar" class="app-panel">
+                <h1>Registro de Aretes</h1>
+                <form id="areteForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="recibo">N° de Recibo:</label>
+                            <input type="text" id="recibo" name="recibo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fecha">Fecha:</label>
+                            <input type="date" id="fecha" name="fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cedula">N° Cédula:</label>
+                            <input type="text" id="cedula" name="cedula">
+                        </div>
+                        <div class="form-group">
+                            <label for="nombre">Nombre del Productor:</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="habilitado">N° de Habilitado (4 dígitos):</label>
+                            <input type="text" id="habilitado" name="habilitado" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cue">N° de CUE (10 dígitos):</label>
+                            <input type="text" id="cue" name="cue" required>
+                            <small>Se antepondrá "558" automáticamente.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="cantidad">Cantidad de aretes (máx 999):</label>
+                            <input type="number" id="cantidad" name="cantidad" required>
+                        </div>
+                    </div>
+                    <hr>
+                    <h3>Cálculos Automáticos</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="rango_i">Rango Inicial:</label>
+                            <input type="number" id="rango_i" name="rango_i" required readonly>
+                            <small id="rango-i-info">Cargando...</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="rango_f">Rango Final:</label>
+                            <input type="number" id="rango_f" name="rango_f" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="pagar">Cantidad a pagar:</label>
+                            <input type="text" id="pagar" name="pagar" readonly>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="codigo_depto" name="codigo_depto" value="161199">
+                    <button type="submit" id="submitButton">Guardar Registro</button>
+                    <div id="loadingMessage" class="hidden">Enviando datos...</div>
+                    <div id="errorMessage" class="hidden error"></div>
+                    <div id="successMessage" class="hidden success"></div>
+                </form>
+            </div>
+
+            <div id="panel-buscar" class="app-panel panel-hidden">
+                <h2>Buscar Productores</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="searchName">Buscar por Nombre:</label>
+                        <input type="text" id="searchName" placeholder="Escriba un nombre...">
+                    </div>
+                    <div class="form-group">
+                        <label for="searchDate">Buscar por Fecha:</label>
+                        <input type="date" id="searchDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="searchHabilitadoFilter">Buscar por Habilitado (Operador):</label>
+                        <select id="searchHabilitadoFilter">
+                            <option value="">Todos</option>
+                            <option value="3982">LESTER ALBERTO TORREZ MEDINA (3982)</option>
+                            <option value="3986">SALOMON DEL SOCORRO RIVAS GRANADOS (3986)</option>
+                            <option value="3988">LENINS ANTONIO LAZO DIAZ (3988)</option>
+                            <option value="1537">ALEXANDER GABRIEL DIAZ ARAGON (1537)</option>
+                            <option value="3981">RAFAEL ANTONIO URBINA (3981)</option>
+                            <option value="3742">JUSTINO JIRON URBINA (3742)</option>
+                            <option value="3985">RUBNER ALFONSO MATUS TOLEDO (3985)</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="searchButton" type="button">Buscar</button>
+                <button id="resetSearchButton" type="button">Limpiar Búsqueda</button>
+                <hr>
+
+                <div id="search-summary-box" class="hidden">
+                    <h4>Resumen del Habilitado</h4>
+                    <div class="summary-grid">
+                        <div class="summary-stat">
+                            <span>Total Aretes a llevar</span>
+                            <p id="summaryAretes">0</p>
+                        </div>
+                        <div class="summary-stat">
+                            <span>Inversión Total</span>
+                            <p id="summaryDinero">C$ 0.00</p>
+                        </div>
+                    </div>
+                    <div class="range-display">
+                        <div>
+                            <label>Rango Inicial Llevado:</label>
+                            <span id="summaryRangoI">--</span>
+                        </div>
+                        <div>
+                            <label>Rango Final Llevado:</label>
+                            <span id="summaryRangoF">--</span>
+                        </div>
+                    </div>
+                </div>
+                <h3>Registros Individuales</h3>
+                <div id="resultsContainer">
+                    <p>Los resultados de la búsqueda aparecerán aquí.</p>
+                </div>
+            </div>
+
+            <div id="panel-stats" class="app-panel panel-hidden">
+                <h2>Estadísticas de Ventas</h2>
+                
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label for="statsDateFilter">Filtrar por Periodo:</label>
+                        <select id="statsDateFilter">
+                            <option value="all">Todo el tiempo</option>
+                            <option value="month">Este Mes</option>
+                            <option value="quarter">Este Trimestre (3 meses)</option>
+                            <option value="semester">Este Semestre (6 meses)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="statsProducerFilter">Filtrar por Productor (Cliente):</label>
+                        <select id="statsProducerFilter">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="statsHabilitadoFilter">Filtrar por Habilitado (Operador):</label>
+                        <select id="statsHabilitadoFilter">
+                            <option value="">Todos</option>
+                            <option value="3982">LESTER ALBERTO TORREZ MEDINA (3982)</option>
+                            <option value="3986">SALOMON DEL SOCORRO RIVAS GRANADOS (3986)</option>
+                            <option value="3988">LENINS ANTONIO LAZO DIAZ (3988)</option>
+                            <option value="1537">ALEXANDER GABRIEL DIAZ ARAGON (1537)</option>
+                            <option value="3981">RAFAEL ANTONIO URBINA (3981)</option>
+                            <option value="3742">JUSTINO JIRON URBINA (3742)</option>
+                            <option value="3985">RUBNER ALFONSO MATUS TOLEDO (3985)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <h4>Total Aretes Vendidos</h4>
+                        <p id="statsTotalAretes">...</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Total Dinero Recaudado</h4>
+                        <p id="statsTotalDinero">...</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Top Productor (Cliente)</h4>
+                        <p id="statsTopProducer">...</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Top Habilitado (Operador)</h4>
+                        <p id="statsTopHabilitado">...</p>
+                    </div>
+                </div>
+            </div>
+
+        </main> </div> <div id="searchModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Datos del Productor</h2>
+            <p>Puedes seleccionar y copiar (Ctrl+C) los datos.</p>
+            <div id="modalDataContainer">
+                </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

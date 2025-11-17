@@ -1,0 +1,311 @@
+/* --- Estilos Base --- */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4; /* Fondo gris claro */
+    margin: 0;
+    padding: 20px; /* Centra el contenedor */
+}
+
+/* --- Contenedor Principal (La caja blanca) --- */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    overflow: hidden; /* Importante para el radio de borde */
+}
+
+/* --- ESTILOS DE PESTAÑAS PROFESIONALES --- */
+.app-nav {
+    display: flex;
+    background-color: #2A3F54; /* Color principal (Azul Oscuro) */
+}
+
+.nav-tab {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    width: auto;
+    margin-top: 0;
+    font-size: 1em;
+    font-weight: bold;
+    color: #ccc; /* Color de pestaña inactiva (texto gris) */
+    padding: 15px 25px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease-in-out;
+    flex-grow: 1; /* (NUEVO) Hace que las 3 pestañas ocupen el espacio */
+    text-align: center; /* (NUEVO) Centra el texto en la pestaña */
+}
+
+.nav-tab:hover {
+    color: #fff; /* Texto se vuelve blanco al pasar el mouse */
+    background-color: rgba(255, 255, 255, 0.05); /* Ligero brillo */
+}
+
+.nav-tab.active {
+    color: #fff; /* Texto de pestaña activa (blanco) */
+    border-bottom-color: #34BB9C; /* Línea de acento (Verde Teal) */
+}
+
+/* --- ESTILOS DE CONTENIDO --- */
+#app-content {
+    padding: 25px;
+}
+
+.app-panel.panel-hidden {
+    display: none;
+}
+
+/* --- Títulos (usando el color principal) --- */
+h1, h2, h3, h4 {
+   text-align: center;
+    color: #2A3F54; /* Color principal (Azul Oscuro) */
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+h3, h4 {
+    text-align: left; /* Los H3/H4 (Resultados) a la izquierda */
+}
+
+
+/* --- Estilos de Formulario y Filtros --- */
+.form-grid, .filter-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.filter-bar {
+    margin-bottom: 25px;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333; /* Texto de etiqueta más oscuro */
+}
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    padding: 10px; 
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    background-color: #fff; /* Asegura fondo blanco en selects */
+}
+input:read-only {
+    background-color: #eee;
+    cursor: not-allowed;
+}
+small {
+    font-size: 0.8em;
+    color: #777;
+    margin-top: 3px;
+}
+
+/* --- Botones de Acción (Guardar, Buscar, Limpiar) --- */
+#app-content button {
+    width: 100%;
+    padding: 12px;
+    background-color: #0069D9; /* Color Botón Primario (Azul) */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    margin-top: 20px;
+    transition: background-color 0.2s ease-in-out;
+}
+
+#app-content button:hover {
+    background-color: #34BB9C; /* Color Hover (Verde Teal) */
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* --- Tarjetas de Estadísticas --- */
+.stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columnas */
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #eee;
+}
+
+.stat-card h4 {
+    margin-top: 0;
+    text-align: left;
+    color: #2A3F54; /* Color principal */
+    border-bottom: none;
+}
+
+.stat-card p {
+    font-size: 2.2em;
+    font-weight: bold;
+    color: #0069D9; /* Color de acento (Azul) */
+    margin: 10px 0 0 0;
+}
+
+
+/* --- Mensajes de Alerta --- */
+.hidden {
+    display: none;
+}
+.error {
+    color: #fff; /* Texto blanco */
+    background-color: #F5A839; /* Color Naranja (Advertencia) */
+    padding: 12px;
+    border-radius: 4px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+.success {
+    color: #fff; /* Texto blanco */
+    background-color: #258433; /* Color Verde (Éxito) */
+    padding: 12px;
+    border-radius: 4px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* --- Estilos de Búsqueda y Resultados --- */
+#resultsContainer {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    min-height: 50px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.results-item {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    cursor: pointer;
+}
+
+.results-item:hover {
+    background-color: #f0f8f6; 
+}
+
+/* --- (NUEVO) Estilos de Resumen de Búsqueda --- */
+#search-summary-box {
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+#search-summary-box h4 {
+    margin-top: 0;
+    padding-bottom: 10px;
+}
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 15px 0;
+}
+.summary-stat {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+}
+.summary-stat span {
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #555;
+}
+.summary-stat p {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #0069D9;
+    margin: 5px 0 0 0;
+}
+.range-display {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    background-color: #2A3F54; /* Color principal */
+    color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+.range-display label {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #ccc;
+    margin-bottom: 10px;
+}
+.range-display span {
+    font-size: 2.5em; /* Texto grande y presentable */
+    font-weight: bold;
+    color: #34BB9C; /* Verde brillante de acento */
+    display: block;
+}
+/* --- FIN DE ESTILOS NUEVOS --- */
+
+/* --- Estilos del Modal --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background-color: #fefefe;  
+    margin: 10% auto;
+    padding: 25px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.close-button {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#modalDataContainer p {
+    background-color: #eee;
+    padding: 8px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    user-select: all;
+}
